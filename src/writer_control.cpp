@@ -118,7 +118,7 @@ struct WriterControl::Impl {
   std::unique_ptr<WriterRuntime> runtime;
   Text state = "stopped";
 
-  Impl(int socket, std::string id, U term, Path path, MirrorHead head,
+  Impl(int socket, std::string id, U term, Path path, const MirrorHead &head,
        std::optional<MirrorFiles> files, Witness witness)
       : fd(socket), name(std::move(id)), term(term), primary(std::move(path)), acknowledged(head),
         mirror(std::move(files)), authorized(std::move(witness)) {
